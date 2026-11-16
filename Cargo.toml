@@ -1,0 +1,10 @@
+[package]
+name = "SigmaOS-arc-browser"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "SigmaOS arc-browser component"
+
+[lib]
+name = "arc_browser"
+path = "src/lib.rs"
