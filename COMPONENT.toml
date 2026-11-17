@@ -3,7 +3,7 @@ name = "SigmaOS-arc-browser"
 tier = 2
 stability = "scaffold"
 language = "rust"
-description = "arc-browser component"
+description = "Arc browser compatibility layer for SigmaOS"
 upstream = []
 
 [contract]
