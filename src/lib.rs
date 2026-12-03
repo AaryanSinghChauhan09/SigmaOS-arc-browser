@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-arc-browser: arc browser component model.
 //!
 //! Real implementation: browsers, events, validation, deterministic storage.
