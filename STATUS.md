@@ -1,0 +1,63 @@
+# SigmaOS-arc-browser — Status, Connections & AI Agent Development Rules
+
+> **Last Inspected:** 2026-12-08 | **Component ID:** `sigmaos-arc-browser` | **License:** `GPL-3.0-or-later`
+
+## 1. Current Working Status
+
+- **Description:** Arc browser compatibility layer for SigmaOS
+- **Working State:** **Implemented & Tested**
+- **Component Metadata:** Name `SigmaOS-arc-browser` · Version `0.1.0` · Kind `Rust` · Category `Browser`
+- **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
+- **Test Evidence:** Compiles and passes AAA unit tests
+- **Next Milestone:** Hardware and runtime integration
+- **Primary Language & Build:** `Rust` (`Cargo.toml`)
+- **Codebase Footprint:** 4 source file(s), 170 non-empty LOC, 1 dedicated test file(s), Unit/Inline Tests: Yes
+- **Rust Safety Guard:** Yes (`#![forbid(unsafe_code)]` present)
+- **CI Workflows:** `ci.yml`, `component-ci.yml`, `test.yml`
+- **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-arc-browser.git` · Last Commit: `c874d6d (2026-12-08) Replace scaffold with real implementation` · Dirty Paths: 2
+
+## 2. Connection Status (SigmaOS Fleet Interconnectivity)
+
+- **Provides:** `component`
+- **Consolidation / Suite Status:** Standalone (not part of a consolidated suite in `CONSOLIDATION.toml`)
+- **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
+- **GitHub Wiki Staging (`wiki/`):** Present & Clean
+- **Reverse Dependents (0):** None
+- **Declared Dependencies (0, 0 unresolved):**
+- None declared (`depends_on = []`).
+
+## 3. AI Agent Rules for Future Development
+
+### 3.1 Core SigmaOS Engineering Rules (Mandatory)
+
+- **No Demo & No Stub:** Every scaffold or placeholder must be upgraded to real, tested, production-ready code. Never leave `todo!()`, `unimplemented!()`, or dummy outputs.
+- **SigmaOS Identity Only:** Shipped code, comments, UI strings, and docs must carry SigmaOS identity only — never reference upstream/external project names in shipped code or UI.
+- **Verification Gate:** Before marking any change done:
+  - Enforce `#![forbid(unsafe_code)]` in crate root (`src/lib.rs` / `src/main.rs`).
+  - Run `cargo fmt --all -- --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo build`, and `cargo test`.
+- **Testing Standard (AAA + FIRST):** Write Fast, Isolated, Repeatable, Self-Validating, Timely tests using Arrange-Act-Assert, including deterministic failure-path tests.
+- **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `GPL-3.0-or-later` licensing and SOLID/DRY/KISS/YAGNI principles.
+- **Registry Sync:** Keep `COMPONENT.toml` truthful and run `make verify` in `SigmaOS` when changing `[contract]` `provides` or `depends_on`.
+
+### 3.2 Domain-Specific Rules (Web Suite, Browser, HTTP/RPC & App Environments)
+
+Architectural and reliability patterns inspired by mature open-source components in this domain:
+
+- **Comparable Open-Source Inspirations:** Servo & Chromium (origin isolation & multi-process sandboxing); axum & tonic (typed HTTP/gRPC middleware & backpressure); Wasmtime (capability-based WASI sandboxing).
+
+- Enforce offline-first, zero-CDN asset delivery, strict CSP headers, and origin/capability isolation.
+- Apply bounded concurrency, request timeouts, and graceful backpressure on all server/client endpoints.
+- Validate and sanitize all external inputs at the boundary using strong typed schemas.
+- Test middleware auth, rate-limiting, malformed payloads, and cancellation paths.
+
+## 4. Future Development Plan (Open-Source Inspired Roadmap)
+
+### 4.1 Immediate Actions (Stabilize & Verify)
+
+- [ ] Deliver declared next milestone: Hardware and runtime integration.
+
+### 4.2 Architecture & Feature Roadmap (Web Suite, Browser, HTTP/RPC & App Environments)
+
+1. Enforce zero-CDN offline-first bundling, strict CSP, and WASI/origin capability sandboxing (Servo/Wasmtime pattern).
+2. Add typed request/response schema validation, backpressure limits, and graceful cancellation tests.
+3. Verify end-to-end API contracts against dependent SigmaOS web/app components.
