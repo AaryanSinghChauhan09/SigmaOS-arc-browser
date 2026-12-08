@@ -3,7 +3,7 @@ name = "SigmaOS-arc-browser"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS arc-browser component"
+description = "SigmaOS arc-browser component - backend dispatch"
 
 [lib]
 name = "arc_browser"
