@@ -4,6 +4,9 @@ use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::{Command, ExitStatus};
 
+/// Browser argv0 detection, arg translation, UA generation.
+pub mod browser;
+
 /// Locate a backend binary on PATH or in sbin dirs.
 pub fn find_backend(name: &str) -> Option<String> {
     let mut cands = vec![name.to_string()];

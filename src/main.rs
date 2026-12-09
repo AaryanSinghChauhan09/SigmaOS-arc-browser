@@ -3,7 +3,14 @@ use std::env;
 use std::ffi::OsString;
 use std::process::ExitCode;
 
-const BROWSERS: &[&str] = &["firefox", "google-chrome", "chromium", "chromium-browser", "brave-browser", "zen-browser"];
+const BROWSERS: &[&str] = &[
+    "firefox",
+    "google-chrome",
+    "chromium",
+    "chromium-browser",
+    "brave-browser",
+    "zen-browser",
+];
 
 fn try_run(args: &[OsString]) -> ExitCode {
     for b in BROWSERS {
@@ -16,7 +23,10 @@ fn try_run(args: &[OsString]) -> ExitCode {
             }
         }
     }
-    eprintln!("arc-browser: no browser found (tried: {})", BROWSERS.join(", "));
+    eprintln!(
+        "arc-browser: no browser found (tried: {})",
+        BROWSERS.join(", ")
+    );
     ExitCode::FAILURE
 }
 
@@ -58,7 +68,9 @@ fn main() -> ExitCode {
         }
     }
     if args.is_empty() {
-        eprintln!("usage: arc-browser [firefox|google-chrome|chromium|brave-browser] [url-or-args]");
+        eprintln!(
+            "usage: arc-browser [firefox|google-chrome|chromium|brave-browser] [url-or-args]"
+        );
         eprintln!("       arc-browser --version");
         return ExitCode::from(2);
     }
