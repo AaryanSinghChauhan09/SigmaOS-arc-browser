@@ -1,50 +1,32 @@
-# SigmaOS-SigmaOS-arc-browser Component Wiki
+# SigmaOS-arc-browser Component Wiki
 
-## Overview
-SigmaOS-SigmaOS-arc-browser provides Arc browser compatibility layer for SigmaOS for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+Arc browser compatibility layer for SigmaOS
 
-## Principles
-- Single Responsibility
-- SigmaOS-arc-browser Abstraction
-- Fail-Fast on SigmaOS-arc-browser Initialization Errors
-- Deterministic SigmaOS-arc-browser Setup
-- Clear Abstraction Over SigmaOS-arc-browser APIs
-- Composition over Inheritance for SigmaOS-arc-browser extensions
+## Component contract
 
-## Architecture
-SigmaOS-SigmaOS-arc-browser follows a SigmaOS-arc-browser pattern:
-- **SigmaOS-arc-browser Core**: Provides SigmaOS-arc-browser support, SigmaOS-arc-browser management, and SigmaOS-arc-browser tracking
-- **Management**: Supports SigmaOS-arc-browser management, SigmaOS-arc-browser configuration, and SigmaOS-arc-browser lifecycle
-- **Tracking**: Supports SigmaOS-arc-browser status, SigmaOS-arc-browser tracking, and SigmaOS-arc-browser lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-arc-browser configurations or unsupported SigmaOS-arc-browser types
+- **Provides:** component
+- **Maturity:** Implemented
+- **Language:** rust
 
-## API
-The component provides the following public APIs:
--  - Manage a SigmaOS-arc-browser by given configuration
--  - Register a SigmaOS-arc-browser by given name
--  - Get SigmaOS-arc-browser status and SigmaOS-arc-browser availability
--  - Track SigmaOS-arc-browser management and SigmaOS-arc-browser tracking
-- Error types for SigmaOS-arc-browser failure scenarios or unsupported SigmaOS-arc-browser types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-arc-browser configuration
-2. **Act**: Execute the code under test (SigmaOS-arc-browser init, SigmaOS-arc-browser management)
-3. **Assert**: Verify the expected SigmaOS-arc-browser results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-Example:
+## Development & verification
 
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-arc-browser-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
 
-## Development
-- Follows Rust best practices with 
-- SigmaOS-arc-browser initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-arc-browser failure scenarios
-- Unit tests provided for SigmaOS-arc-browser management and configuration
-- Integration tests for full SigmaOS-arc-browser system with actual SigmaOS-arc-browser integration
+## See Also
 
-## TODO
-- Add support for additional SigmaOS-arc-browser types
-- Expand SigmaOS-arc-browser capabilities (SigmaOS-arc-browser features, SigmaOS-arc-browser configurations, SigmaOS-arc-browser tracking)
-- Add lifecycle features (SigmaOS-arc-browser tracking, SigmaOS-arc-browser lifecycle, SigmaOS-arc-browser propagation)
-- Create integration tests with actual SigmaOS-arc-browser systems and SigmaOS-arc-browser integration
-- Implement SigmaOS-arc-browser persistence and SigmaOS-arc-browser state management
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*
