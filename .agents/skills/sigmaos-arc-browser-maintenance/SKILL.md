@@ -1,6 +1,6 @@
 ---
 name: sigmaos-arc-browser-maintenance
-description: Maintain SigmaOS-arc-browser (system): Arc browser compatibility layer for SigmaOS
+description: "Maintain SigmaOS-arc-browser (system): Arc browser compatibility layer for SigmaOS"
 ---
 
 # SigmaOS-arc-browser Maintenance & Parity Skill
