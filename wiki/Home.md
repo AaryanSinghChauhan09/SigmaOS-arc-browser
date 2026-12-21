@@ -4,7 +4,7 @@ Arc browser compatibility layer for SigmaOS
 
 ## Overview
 
-`SigmaOS-arc-browser` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-arc-browser` — Arc browser compatibility layer for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
