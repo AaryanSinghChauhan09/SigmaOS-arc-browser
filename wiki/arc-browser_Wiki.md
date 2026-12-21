@@ -4,7 +4,7 @@ Arc browser compatibility layer for SigmaOS
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-arc-browser`
 - **Maturity:** Implemented
 - **Language:** rust
 
